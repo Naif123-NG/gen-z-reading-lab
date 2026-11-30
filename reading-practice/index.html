@@ -131,11 +131,12 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
     <p class="msg" id="saveTxt"></p>
     <div class="row"><button class="btn ghost" id="reset" type="button">↺ Reset my answers · ابدأ من جديد</button><p class="msg" id="rmsg" style="flex:1 1 220px"></p></div>
   </section>
+  <a class="btn ghost" href="#teacher" style="align-self:flex-start;text-decoration:none;font-size:16px;padding:10px 18px">🔒 Teacher view</a>
 </main>
 
 <main id="teacher" class="hidden" style="display:flex;flex-direction:column;gap:22px">
   <section class="card">
-    <h2>Teacher view</h2>
+    <div class="qhead"><h2>Teacher view</h2><a class="btn ghost" href="#" id="back" style="text-decoration:none;font-size:16px;padding:10px 18px">← Back to practice</a></div>
     <div class="row"><label for="pin" style="flex:1 1 200px">Teacher PIN<input id="pin" type="password" autocomplete="off"></label><button class="btn" id="pinGo" type="button">Open results</button></div>
     <p class="msg" id="pmsg"></p>
   </section>
@@ -267,7 +268,8 @@ $("clear").addEventListener("click",function(){if(!clearArm){clearArm=true;$("cl
 $("pinGo").addEventListener("click",function(){pinVal=$("pin").value.trim();load();});
 $("pin").addEventListener("keydown",function(e){if(e.key==="Enter"){pinVal=$("pin").value.trim();load();}});
 $("refresh").addEventListener("click",load);
-function route(){var t=location.hash==="#teacher";$("teacher").classList.toggle("hidden",!t);$("student").classList.toggle("hidden",t);}
+$("back").addEventListener("click",function(e){e.preventDefault();location.hash="";route();window.scrollTo(0,0);});
+function route(){var t=location.hash==="#teacher";if(t)window.scrollTo(0,0);$("teacher").classList.toggle("hidden",!t);$("student").classList.toggle("hidden",t);}
 addEventListener("hashchange",route);route();
 })();
 </script>
