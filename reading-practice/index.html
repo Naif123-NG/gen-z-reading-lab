@@ -129,6 +129,7 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
     <p class="score" id="scoreTxt">0</p>
     <p class="msg" id="scoreSub">Correct on the first try · صحيحة من المحاولة الأولى</p>
     <p class="msg" id="saveTxt"></p>
+    <div class="row"><button class="btn ghost" id="reset" type="button">↺ Reset my answers · ابدأ من جديد</button><p class="msg" id="rmsg" style="flex:1 1 220px"></p></div>
   </section>
 </main>
 
@@ -234,6 +235,14 @@ function save(){clearTimeout(tmr);tmr=setTimeout(function(){var nm=name();if(nm.
  $("saveTxt").textContent="Saving…";
  rpc("rw_save",{p_block:setNo,p_sid:nm.slice(0,40),p_name:nm,p_answers:detail,p_score:r.c,p_total:r.n}).then(function(j){$("saveTxt").textContent=j.ok?"Saved ✓ · تم الحفظ":"Not saved: "+(j.error||"error");}).catch(function(){$("saveTxt").textContent="Not saved. Check your internet. · لم يتم الحفظ، تحقق من الإنترنت.";});},600);}
 paintCards();score();
+
+/* reset: two clicks, clears every answer on this page (your name stays) */
+var rArm=false,rTm=null;
+$("reset").addEventListener("click",function(){var b=this;
+ if(!rArm){rArm=true;b.textContent="Click again to delete all your answers · اضغط مرة أخرى للتأكيد";$("rmsg").textContent="";clearTimeout(rTm);rTm=setTimeout(function(){rArm=false;b.textContent="↺ Reset my answers · ابدأ من جديد";},4000);return;}
+ rArm=false;clearTimeout(rTm);
+ steady(b,function(){b.textContent="↺ Reset my answers · ابدأ من جديد";st={};store(SK+"-a","{}");if(cur>=0)paintAll();score();paintCards();
+  $("rmsg").textContent="All answers cleared. Choose a text and start again. · تم مسح الإجابات، اختر نصاً وابدأ من جديد.";});save();});
 
 /* ---------- teacher ---------- */
 var pinVal="";
