@@ -108,7 +108,7 @@ body.v-phone .choose{grid-template-columns:1fr}
 body.v-tablet .wrap{max-width:820px}
 body.v-computer .wrap{max-width:1240px}
 body.v-computer .choose{grid-template-columns:repeat(3,1fr)}
-body.v-computer #reader:not(.hidden){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start}
+body.v-computer #reader:not(.hidden){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;align-items:start;grid-template-rows:auto auto auto 1fr}
 body.v-computer #reader>.qhead{grid-column:1/-1}
 body.v-computer #reader>.tools{grid-column:1}
 body.v-computer #reader>#tbox{grid-column:1;grid-row:3 / span 2;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
@@ -165,7 +165,7 @@ body.v-computer #reader>#qs{grid-column:2;grid-row:2 / span 3}
   </section>
 </main>
 </div>
-<span class="madeby">Made by Naif G.</span>
+<span class="madeby">Made by Naif G. · v4</span>
 <script>
 (function(){
 "use strict";
