@@ -240,7 +240,7 @@ function choose(ti,qi,oi,btn){if(!name()){$("sname").focus({preventScroll:true})
 var tip=$("tip");
 function showTip(b){toks.forEach(function(x){x.classList.remove("open");});if($("tbox").classList.contains("showall"))return;
  b.classList.add("open");tip.textContent=b._ar||"—";var r=b.getBoundingClientRect(),R=$("tbox").getBoundingClientRect();
- tip.classList.add("on");var w=tip.offsetWidth;var x=Math.max(4,Math.min(r.left-R.left+r.width/2-w/2,R.width-w-4));tip.style.left=x+"px";var bx=$("tbox"),y=r.top-R.top+bx.scrollTop-tip.offsetHeight-6;if(r.top-tip.offsetHeight-6<Math.max(R.top,0)+2)y=r.bottom-R.top+bx.scrollTop+6;tip.style.top=y+"px";
+ tip.classList.add("on");var w=tip.offsetWidth;var x=Math.max(4,Math.min(r.left-R.left+r.width/2-w/2,R.width-w-4));tip.style.left=x+"px";tip.style.top=(r.bottom-R.top+$("tbox").scrollTop+4)+"px";
  clearTimeout(tip._t);tip._t=setTimeout(function(){tip.classList.remove("on");b.classList.remove("open");},2600);}
 function score(){var c=0,n=0;Object.keys(st).forEach(function(id){var p=id.split("|"),q=SET.texts[+p[0]].qs[+p[1]];if(st[id].done){n++;if(st[id].t[0]===q.a)c++;}});$("scoreTxt").textContent=c+" / "+n;return {c:c,n:n};}
 function name(){return $("sname").value.trim().replace(/\s+/g," ");}
