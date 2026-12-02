@@ -87,7 +87,7 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
 .showall .w{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;line-height:1.3;padding:2px 3px}
 .w small{display:none;font:600 14px "Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--ink2);direction:rtl}
 .showall .w small{display:block}
-.tip{position:absolute;z-index:5;background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;font:700 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;direction:rtl;pointer-events:none;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip{position:fixed;z-index:50;background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;font:700 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;direction:rtl;pointer-events:none;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .tip.on{opacity:1;transform:none}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .q{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:2px dashed var(--line)}
@@ -138,7 +138,7 @@ body.v-computer #reader>#qs{grid-column:2;grid-row:2 / span 3}
   <section class="card hidden" id="reader">
     <div class="qhead"><h2 id="rtitle"></h2><span class="tag" id="rkind"></span></div>
     <div class="tools"><span class="msg">Tap a word to see it in Arabic · اضغط على كلمة لترى معناها بالعربية</span></div>
-    <div class="textbox" id="tbox"><span class="tip" id="tip"></span><div id="ttext"></div></div>
+    <div class="textbox" id="tbox"><div id="ttext"></div></div>
     <div id="qs" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
   <section class="card hero">
@@ -165,7 +165,7 @@ body.v-computer #reader>#qs{grid-column:2;grid-row:2 / span 3}
   </section>
 </main>
 </div>
-<span class="madeby">Made by Naif G. · v4</span>
+<span class="tip" id="tip"></span><span class="madeby">Made by Naif G. · v5</span>
 <script>
 (function(){
 "use strict";
@@ -237,10 +237,10 @@ function choose(ti,qi,oi,btn){if(!name()){$("sname").focus({preventScroll:true})
  var id=ti+"|"+qi,q=SET.texts[ti].qs[qi],s=st[id]||{t:[],done:false};if(s.done||s.t.indexOf(oi)>=0)return;
  s.t.push(oi);if(oi===q.a||s.t.length>=2)s.done=true;st[id]=s;store(SK+"-a",JSON.stringify(st));
  steady(btn,paintAll);paintCards();save();}
-var tip=$("tip");
+var tip=$("tip");addEventListener("scroll",function(){if(tip.classList.contains("on")){tip.classList.remove("on");toks.forEach(function(x){x.classList.remove("open");});}},true);
 function showTip(b){toks.forEach(function(x){x.classList.remove("open");});if($("tbox").classList.contains("showall"))return;
- b.classList.add("open");tip.textContent=b._ar||"—";var r=b.getBoundingClientRect(),R=$("tbox").getBoundingClientRect();
- tip.classList.add("on");var w=tip.offsetWidth;var x=Math.max(4,Math.min(r.left-R.left+r.width/2-w/2,R.width-w-4));tip.style.left=x+"px";tip.style.top=(r.bottom-R.top+$("tbox").scrollTop+4)+"px";
+ b.classList.add("open");tip.textContent=b._ar||"—";var r=b.getBoundingClientRect(),R={left:0,width:document.documentElement.clientWidth};
+ tip.classList.add("on");var w=tip.offsetWidth;var x=Math.max(4,Math.min(r.left-R.left+r.width/2-w/2,R.width-w-4));tip.style.left=x+"px";tip.style.top=(r.bottom+4)+"px";
  clearTimeout(tip._t);tip._t=setTimeout(function(){tip.classList.remove("on");b.classList.remove("open");},2600);}
 function score(){var c=0,n=0;Object.keys(st).forEach(function(id){var p=id.split("|"),q=SET.texts[+p[0]].qs[+p[1]];if(st[id].done){n++;if(st[id].t[0]===q.a)c++;}});$("scoreTxt").textContent=c+" / "+n;return {c:c,n:n};}
 function name(){return $("sname").value.trim().replace(/\s+/g," ");}
