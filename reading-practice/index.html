@@ -137,7 +137,7 @@ body.v-computer #reader>#qs{grid-column:2;grid-row:2 / span 3}
   </section>
   <section class="card hidden" id="reader">
     <div class="qhead"><h2 id="rtitle"></h2><span class="tag" id="rkind"></span></div>
-    <div class="tools"><button class="btn ghost" id="allAr" type="button" aria-pressed="false">Show Arabic under every word</button><span class="msg">or tap one word · أو اضغط على كلمة واحدة</span></div>
+    <div class="tools"><span class="msg">Tap a word to see it in Arabic · اضغط على كلمة لترى معناها بالعربية</span></div>
     <div class="textbox" id="tbox"><span class="tip" id="tip"></span><div id="ttext"></div></div>
     <div id="qs" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
@@ -242,7 +242,6 @@ function showTip(b){toks.forEach(function(x){x.classList.remove("open");});if($(
  b.classList.add("open");tip.textContent=b._ar||"—";var r=b.getBoundingClientRect(),R=$("tbox").getBoundingClientRect();
  tip.classList.add("on");var w=tip.offsetWidth;var x=Math.max(4,Math.min(r.left-R.left+r.width/2-w/2,R.width-w-4));tip.style.left=x+"px";tip.style.top=(r.top-R.top-tip.offsetHeight-6)+"px";
  clearTimeout(tip._t);tip._t=setTimeout(function(){tip.classList.remove("on");b.classList.remove("open");},2600);}
-$("allAr").addEventListener("click",function(){var b=this;steady(b,function(){var on=$("tbox").classList.toggle("showall");b.setAttribute("aria-pressed",String(on));b.textContent=on?"Hide Arabic":"Show Arabic under every word";tip.classList.remove("on");});});
 function score(){var c=0,n=0;Object.keys(st).forEach(function(id){var p=id.split("|"),q=SET.texts[+p[0]].qs[+p[1]];if(st[id].done){n++;if(st[id].t[0]===q.a)c++;}});$("scoreTxt").textContent=c+" / "+n;return {c:c,n:n};}
 function name(){return $("sname").value.trim().replace(/\s+/g," ");}
 $("sname").value=store(SK+"-n")||"";
