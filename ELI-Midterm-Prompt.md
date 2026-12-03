@@ -69,7 +69,9 @@ WRITING MCQ (WT)
 - Cover cohesion/transitions, paragraph organisation, audience and tone (openings/closings) and evidence/support, using the unit writing skills.
 
 === STEP 5 — DIFFICULTY & DISCRIMINATION (Bloom's) ===
-Target mix for the whole test: Remember about 25% · Understand about 30% · Apply about 35% · Analyze/inference at least 10%.
+Target mix for the whole test: Remember about 20% · Understand about 30% · Apply about 35% · Analyze about 10% · Evaluate about 5% (1–2 items).
+Evaluate items in MCQ form ask students to judge the BEST choice, e.g., "Which is the best title for the text?", "Which sentence best supports the writer's idea?", "Which reply is most appropriate?" There must still be ONE defensible key.
+Do NOT label any item "Create". MCQ cannot test creating; that belongs to the writing exam.
 Include challenging items (inference, collocation, tense contrast) so stronger students are separated. Avoid making the test mostly easy recall.
 
 === STEP 6 — ANSWER KEY & TABLE OF SPECIFICATIONS ===
