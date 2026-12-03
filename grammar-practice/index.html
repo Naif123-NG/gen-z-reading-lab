@@ -65,6 +65,19 @@ th{color:var(--muted)}
 .madeby{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));font:700 13px 'Baloo 2',sans-serif;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;box-shadow:0 3px 0 var(--ink);z-index:5}
 .wrap{padding-bottom:96px}
 h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
+.card{position:relative}.cw{border-radius:6px;padding:0 2px}
+.cw.proof{background:linear-gradient(#FDE68A,#FDE68A) no-repeat left/0% 100%;animation:sweep .45s ease-out forwards,glow 1.6s ease-in-out 2;animation-delay:var(--d),calc(var(--d) + .4s)}
+.word.proof{animation:glow 1.4s ease-in-out 2;background:#FDE68A}
+@keyframes sweep{to{background-size:100% 100%}}@keyframes glow{50%{box-shadow:0 0 0 3px #F59E0B,0 0 18px #FBBF24}}
+.ebox{position:absolute;z-index:4;border:3px dashed #D97706;border-radius:10px;background:rgba(253,230,138,.35);pointer-events:none;animation:eb 1.2s ease-in-out 2}
+@keyframes eb{50%{border-color:#B91C1C;background:rgba(254,202,202,.4)}}
+.ptag{position:absolute;z-index:6;background:#15803D;color:#fff;font:800 14px sans-serif;padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:tagin .5s cubic-bezier(.3,1.6,.5,1) both}
+.ptag.look{background:#B45309}.ptag span{margin-left:6px}
+@keyframes tagin{from{opacity:0;transform:translateY(-14px) scale(.6)}}.ptag.out{transition:opacity .4s;opacity:0}
+.fb .hintx{color:#1E3A8A}.how{background:#fff;border:2px solid #15803D;border-radius:12px;padding:8px 12px;margin-top:6px;color:#14532D}.how ol{margin:4px 0 0 18px;padding:0}
+.showme{align-self:flex-start;margin-top:8px;background:#FEF3C7;border:2px solid #F59E0B;color:#92400E;font:800 15px sans-serif;border-radius:999px;padding:4px 14px;cursor:pointer}
+.tried{opacity:.6}
+@media (prefers-reduced-motion:reduce){.cw.proof,.word.proof,.ebox,.ptag{animation:none}.cw.proof{background-size:100% 100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -114,7 +127,7 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
   </section>
 </main>
 </div>
-<span class="madeby">Made by Naif G.</span>
+<span class="madeby">Made by Naif G. · v2</span>
 <script>
 (function(){
 "use strict";
@@ -225,6 +238,7 @@ var SETS={
    {t:"12.2",s:["I have","a cat","who","sleeps all day."],x:2,f:"who → which / that",wa:"للحيوان which أو that"}
   ]}
 };
+var CLUES={"1": {"A": [["My sister", "A man or a woman? Look at the person.", "انظر: هل هو رجل أم امرأة؟"], ["Ahmed and Ali", "How many people? One or two?", "كم شخصاً؟ واحد أم اثنان؟"], ["She’s at work.", "Is Sara at home? Read the second sentence. Sara = she, negative.", "هل سارة في البيت؟ اقرأ الجملة الثانية. سارة = she بالنفي."], ["Whose", "Whose asks about the owner. How do we add the owner to a name?", "Whose تسأل عن المالك. كيف نضيف المالك إلى الاسم؟"], ["They’re Sara’s.", "Is there a noun after the gap? No noun → possessive pronoun.", "هل يوجد اسم بعد الفراغ؟ لا يوجد ← ضمير ملكية."], ["We", "The subject is We. Does the verb take -s?", "الفاعل We. هل نضيف s للفعل؟"], ["your brother", "your brother = he. Which helper goes with he in a question?", "أخوك = he. ما الفعل المساعد مع he في السؤال؟"], ["these sunglasses", "sunglasses is plural, and the window is far away.", "sunglasses جمع، والنافذة بعيدة."]], "B": [[0, "Look at the name. Is Noura a man or a woman?", "انظر إلى الاسم. هل نورة رجل أم امرأة؟"], [1, "The question asks about the owner of the phone. Check the first word.", "السؤال عن مالك الهاتف. تحقق من الكلمة الأولى."], [1, "My friend = he. Check the negative verb.", "صديقي = he. تحقق من الفعل المنفي."], [4, "hats is plural. Check the word before it.", "hats جمع. تحقق من الكلمة التي قبلها."]]}, "2": {"A": [["Shh!", "Shh! = it is happening now.", "Shh! تعني أنه يحدث الآن."], ["We’re doing", "Read: We’re + -ing. Use the same form in the negative.", "اقرأ: We’re + ing. استخدم نفس الشكل في النفي."], ["waiting", "waiting has -ing. Which helper goes with they?", "waiting فيها ing. ما الفعل المساعد مع they؟"], ["the answer", "know is a state verb (in your head). No -ing.", "know فعل حالة (في العقل). لا نضيف ing."], [["usually", "today"], "usually = a habit. today = now.", "usually عادة، و today الآن."], [["next weekend", "It’s all planned."], "It is a future plan. Use be + -ing.", "خطة مستقبلية ← be + ing."], ["my keys", "keys is plural and comes after the verb find.", "keys جمع وتأتي بعد الفعل find."], ["give it to", "After to, use an object pronoun.", "بعد to نستخدم ضمير المفعول."]], "B": [[2, "After are, we need verb + -ing. Check the verb.", "بعد are نحتاج الفعل مع ing. تحقق من الفعل."], [6, "every day = a habit. Check the verb.", "every day عادة. تحقق من الفعل."], [2, "tomorrow = a future plan. Check the verb form.", "tomorrow خطة مستقبلية. تحقق من شكل الفعل."], [1, "After a verb, use an object pronoun.", "بعد الفعل نستخدم ضمير المفعول."]]}, "3": {"A": [[["We", "yesterday"], "yesterday = past. What is the past of be with we?", "yesterday ماضٍ. ما ماضي be مع we؟"], ["last summer", "last summer = past. go is irregular.", "last summer ماضٍ. go فعل شاذ."], ["last night", "last night = past. Check the spelling: study ends in y.", "ماضٍ. انتبه للتهجئة: study تنتهي بـ y."], ["yesterday", "yesterday = a question about the past.", "yesterday ← سؤال عن الماضي."], ["didn’t", "After didn’t, use the base verb.", "بعد didn’t نستخدم المصدر."], ["I’m", "I’m ___ buy. What do we need before the base verb?", "I’m ___ buy. ماذا نحتاج قبل الفعل؟"], ["they going", "they + be + going to.", "they + be + going to."], ["(0%)", "0% = not one. Which word goes before of?", "0% = لا شيء. أي كلمة تأتي قبل of؟"]], "B": [[3, "yesterday = past. go is irregular.", "yesterday ماضٍ. go فعل شاذ."], [0, "After Did, use the base verb.", "بعد Did نستخدم المصدر."], [0, "She + be + going to. Is a word missing?", "She + be + going to. هل تنقص كلمة؟"], [1, "There is no the before students. Check Most of.", "لا يوجد the قبل students. تحقق من Most of."]]}, "4": {"A": [["water", "Can you count water?", "هل يمكن عدّ الماء؟"], ["eggs", "Can you count eggs?", "هل يمكن عدّ البيض؟"], ["salt", "Can you count salt?", "هل يمكن عدّ الملح؟"], ["enjoy", "Which form comes after enjoy?", "أي شكل يأتي بعد enjoy؟"], ["want", "Which form comes after want?", "أي شكل يأتي بعد want؟"], [["If", "I’m"], "If + simple present → simple present (a general fact).", "If + مضارع بسيط ← مضارع بسيط (حقيقة عامة)."], ["it", "it = one thing. Simple present with it needs -s.", "it شيء واحد ← الفعل مع s."], ["some medicine", "medicine is a noun. Which word comes before a noun to give a reason?", "medicine اسم. ما الكلمة قبل الاسم لبيان السبب؟"]], "B": [[2, "Can you count apples? Check the word before it.", "هل يمكن عدّ التفاح؟ تحقق من الكلمة قبله."], [1, "Which form comes after can’t stand?", "أي شكل يأتي بعد can’t stand؟"], [0, "After if, do we use will here?", "هل نستخدم will بعد if هنا؟"], [4, "get is a verb. Which word comes before a verb to give a reason?", "get فعل. ما الكلمة قبل الفعل لبيان السبب؟"]]}, "5": {"A": [["than", "than = comparing two things.", "than ← مقارنة بين شيئين."], ["than my old one", "good is irregular in comparisons.", "good شاذة في المقارنة."], ["in the world", "in the world = number one of all.", "in the world ← الأول بين الجميع."], ["in our class", "in our class = number one. intelligent is a long adjective.", "الأولى في الصف. intelligent صفة طويلة."], ["Students", "Students = they.", "Students = they."], ["Lunch is free.", "Lunch is free. Is it necessary to bring food?", "الغداء مجاني. هل من الضروري إحضار الطعام؟"], ["Look at those clouds!", "Maybe it will rain. might + base verb (no s, no to).", "ربما تمطر. might + المصدر (بدون s أو to)."], ["I’m sure", "sure = 100%.", "متأكد = 100%."]], "B": [[3, "big is a short adjective. Check the comparison.", "big صفة قصيرة. تحقق من المقارنة."], [2, "Do we use most and -est together?", "هل نجمع most و est معاً؟"], [0, "He = one person. Check have to.", "He شخص واحد. تحقق من have to."], [3, "After will, use the base verb.", "بعد will نستخدم المصدر."]]}, "6": {"A": [[["ever", "been"], "ever + been = present perfect. Which helper goes with you?", "ever + been ← المضارع التام. ما المساعد مع you؟"], ["has", "has + past participle (3rd form).", "has + التصريف الثالث."], ["yesterday", "yesterday = finished past time.", "yesterday ← ماضٍ منتهٍ."], [["She", "never tried"], "She + present perfect + never.", "She + المضارع التام + never."], ["yesterday", "yesterday = past.", "yesterday ← الماضي."], ["What’s your new phone like?", "What is it like? = describe it.", "What is it like? ← صِفه."], ["the man", "the man = a person.", "the man ← شخص."], ["the bag", "the bag = a thing.", "the bag ← شيء."]], "B": [[0, "Have + 3rd form of the verb.", "Have + التصريف الثالث."], [3, "last month = finished past. Check the verb.", "last month ماضٍ منتهٍ. تحقق من الفعل."], [0, "In What … like? questions, like goes at the end.", "في أسئلة What … like تأتي like في النهاية."], [1, "a cat is an animal, not a person.", "القطة حيوان وليست شخصاً."]]}};
 var params=new URLSearchParams(location.search);
 var setNo=parseInt(params.get("s")||"1",10); if(!SETS[setNo]) setNo=1;
 var B=SETS[setNo], isTeacher=location.hash==="#teacher";
@@ -240,7 +254,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 var ansA=B.A.map(function(){return -1;}),ansB=B.B.map(function(){return -1;}),locked=false,fbA=[],fbB=[],bA=[],bB=[];
 function head(c,n,t){var h=el("div","qhead");h.appendChild(el("span","num",String(n)));h.appendChild(el("span","tag","Unit "+t+" · "+POINTS[t]));c.appendChild(h);}
 B.A.forEach(function(it,i){
- var c=el("div","card");head(c,i+1,it.t);c.appendChild(el("p","stem",it.q));
+ var c=el("div","card");head(c,i+1,it.t);var sp=el("p","stem");it.q.split(" ").forEach(function(w,k){if(k)sp.appendChild(document.createTextNode(" "));sp.appendChild(el("span","cw",w));});c.appendChild(sp);
  var o=el("div","opts");bA[i]=[];
  it.o.forEach(function(txt,j){var b=el("button","opt",String.fromCharCode(65+j)+"  "+txt);b.type="button";b.setAttribute("aria-pressed","false");
   b.addEventListener("click",function(){answer("A",i,j);});
@@ -259,25 +273,55 @@ B.B.forEach(function(it,i){
 function fbSet(el,ok,en,ar){el.replaceChildren();var a=document.createElement("p");a.textContent=en;var b=document.createElement("p");b.className="ar";b.textContent=ar;el.appendChild(a);el.appendChild(b);el.className="fb "+(ok?"ok":"no");}
 function liveScore(){
  var done=0,score=0;
- B.A.forEach(function(it,i){if(ansA[i]>=0){done++;if(ansA[i]===it.a)score++;}});
- B.B.forEach(function(it,i){if(ansB[i]>=0){done++;if(ansB[i]===it.x)score++;}});
+ B.A.forEach(function(it,i){if(fin.A[i]){done++;if(ansA[i]===it.a)score++;}});
+ B.B.forEach(function(it,i){if(fin.B[i]){done++;if(ansB[i]===it.x)score++;}});
  var total=B.A.length+B.B.length,msg=document.getElementById("smsg");
  msg.className="msg live";msg.textContent="Answered "+done+" / "+total+" · Correct "+score+" · أجبت عن "+done+" من "+total;
  return {done:done,score:score,total:total};
 }
+var tries={A:B.A.map(function(){return [];}),B:B.B.map(function(){return [];})},fin={A:B.A.map(function(){return false;}),B:B.B.map(function(){return false;})};
+function nrm(w){return w.toLowerCase().replace(/^[^a-z0-9’'%()]+|[^a-z0-9’'%()]+$/g,"");}
+function clueEls(part,i){var cl=CLUES[setNo][part][i],btns=part==="A"?bA[i]:bB[i],card=btns[0].parentNode.parentNode;
+ if(part==="B")return [btns[cl[0]]];
+ var ws=[].slice.call(card.querySelectorAll(".stem .cw")),out=[];
+ (Array.isArray(cl[0])?cl[0]:[cl[0]]).forEach(function(ph){var p=ph.split(" ").map(nrm);
+  for(var a=0;a+p.length<=ws.length;a++){var ok=true;for(var b=0;b<p.length;b++)if(nrm(ws[a+b].textContent)!==p[b]){ok=false;break;}if(ok){for(b=0;b<p.length;b++)out.push(ws[a+b]);break;}}});
+ return out;}
+var ptm=[];
+function show(part,i,look){ptm.forEach(clearTimeout);ptm=[];document.querySelectorAll(".ebox,.ptag").forEach(function(x){x.remove();});document.querySelectorAll(".proof").forEach(function(x){x.classList.remove("proof");});
+ var ev=clueEls(part,i);if(!ev.length)return;var card=ev[0].closest(".card"),C=card.getBoundingClientRect(),lines=[];
+ ev.forEach(function(b,k){b.style.setProperty("--d",(k*.15)+"s");b.classList.add("proof");var r=b.getBoundingClientRect(),L=lines.find(function(l){return Math.abs(l.t-r.top)<8;});
+  if(L){L.l=Math.min(L.l,r.left);L.r=Math.max(L.r,r.right);L.b=Math.max(L.b,r.bottom);}else lines.push({t:r.top,l:r.left,r:r.right,b:r.bottom});});
+ if(look)lines.forEach(function(l){var d=el("div","ebox");d.style.left=(l.l-C.left-6)+"px";d.style.top=(l.t-C.top-5)+"px";d.style.width=(l.r-l.l+12)+"px";d.style.height=(l.b-l.t+10)+"px";card.appendChild(d);});
+ var a=ev[0].getBoundingClientRect(),t=el("div","ptag"+(look?" look":""),look?"👀 Look here":"✓ The clue");t.appendChild(el("span",null,look?"انظر هنا":"هذا هو الدليل"));
+ t.style.left=Math.max(4,a.left-C.left-6)+"px";t.style.top=(a.top-C.top-38)+"px";card.appendChild(t);
+ if(!look)ptm.push(setTimeout(function(){t.classList.add("out");},3600),setTimeout(function(){t.remove();ev.forEach(function(b){b.classList.remove("proof");});},4100));}
+function sbtn(fb,label,fn){var b=el("button","showme",label);b.type="button";b.addEventListener("click",fn);fb.appendChild(b);}
 function answer(part,i,j){
  if(locked)return;
- var ans=part==="A"?ansA:ansB; if(ans[i]>=0)return;
+ var ans=part==="A"?ansA:ansB,T=tries[part][i];if(fin[part][i]||T.indexOf(j)>=0)return;
+ var it=part==="A"?B.A[i]:B.B[i],btns=part==="A"?bA[i]:bB[i],fb=part==="A"?fbA[i]:fbB[i],right=part==="A"?it.a:it.x,ok=j===right,cl=CLUES[setNo][part][i];
  keepStill(function(){
-  ans[i]=j;
-  var it=part==="A"?B.A[i]:B.B[i],btns=part==="A"?bA[i]:bB[i],fb=part==="A"?fbA[i]:fbB[i],right=part==="A"?it.a:it.x,ok=j===right;
-  btns[right].classList.add("correct-mark"); if(!ok)btns[j].classList.add("wrong-mark");
+  T.push(j);if(T.length===1)ans[i]=j;
+  if(!ok&&T.length===1){btns[j].classList.add("wrong-mark");btns[j].setAttribute("aria-disabled","true");
+   fbSet(fb,false,"✗ Not quite. Look at the dotted box, then try again.","✗ ليست صحيحة. انظر إلى المربع المنقط ثم حاول مرة أخرى.");
+   var h=el("p","hintx","💡 Hint: "+cl[1]);fb.appendChild(h);var ha=el("p","ar","💡 "+cl[2]);fb.appendChild(ha);
+   sbtn(fb,"▶ Show me where · أرني المكان",function(){show(part,i,true);});
+   liveScore();return;}
+  fin[part][i]=true;
+  btns[right].classList.add("correct-mark");if(!ok)btns[j].classList.add("wrong-mark");
   btns[0].parentNode.parentNode.classList.add("done");
   btns.forEach(function(x){x.setAttribute("aria-disabled","true");});
-  if(part==="A")fbSet(fb,ok,ok?"✓ Correct! "+it.w:"✗ Not quite. The answer is "+String.fromCharCode(65+right)+". "+it.w,ok?"✓ صحيح! "+it.wa:"✗ ليست صحيحة. "+it.wa);
-  else fbSet(fb,ok,ok?"✓ Correct! "+it.f:"✗ Not quite. The mistake is: "+it.f,ok?"✓ صحيح! "+it.wa:"✗ ليست صحيحة. "+it.wa);
-  liveScore();
- });
+  var second=T.length===2,L=String.fromCharCode(65+right);
+  if(part==="A")fbSet(fb,ok,ok?(second?"✓ Correct on the second try. ":"✓ Correct! ")+it.w:"✗ The answer is "+L+". "+it.w,ok?"✓ صحيح! "+it.wa:"✗ الإجابة هي "+L+". "+it.wa);
+  else fbSet(fb,ok,ok?(second?"✓ Correct on the second try. ":"✓ Correct! ")+it.f:"✗ The mistake is: "+it.f,ok?"✓ صحيح! "+it.wa:"✗ "+it.wa);
+  if(!ok){var hw=el("div","how");hw.appendChild(el("b",null,"How to find the answer · كيف تجد الإجابة"));var ol=el("ol");
+   ol.appendChild(el("li",null,"Find the clue (yellow): "+clueEls(part,i).map(function(x){return x.textContent;}).join(" … ")+" · ابحث عن الدليل"));
+   ol.appendChild(el("li",null,"Use the rule: "+cl[1]+" · "+cl[2]));
+   ol.appendChild(el("li",null,(part==="A"?"Choose the answer that fits: "+L+" "+it.o[right]:"Fix the mistake: "+it.f)+" · اختر الإجابة الصحيحة"));hw.appendChild(ol);fb.appendChild(hw);}
+  sbtn(fb,"▶ Show me the clue · أرني الدليل",function(){show(part,i,false);});
+  liveScore();});
+ setTimeout(function(){show(part,i,!fin[part][i]);},300);
 }
 function check(){
  var nm=document.getElementById("sname").value.trim().replace(/\s+/g," "),msg=document.getElementById("smsg");
