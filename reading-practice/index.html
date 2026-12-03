@@ -92,6 +92,7 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
 .ptag:after{content:"";position:absolute;left:14px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#15803D}
 .ptag span{font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;margin-left:6px}
 @keyframes tagin{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+.ptag.look{background:#B45309}.ptag.look:after{border-top-color:#B45309}.hint .bad{color:#B91C1C;font-weight:800}.how{background:#fff;border:2px solid #15803D;border-radius:12px;padding:8px 12px;margin-top:6px;color:#14532D}.how ol{margin:4px 0 0 18px;padding:0}.how li{margin:3px 0}
 .ptag.out{transition:opacity .4s;opacity:0}
 .showme{align-self:flex-start;margin-top:6px;background:#FEF3C7;border:2px solid #F59E0B;color:#92400E;font:800 15px "Baloo 2",sans-serif;border-radius:999px;padding:4px 14px;cursor:pointer}
 .showme:hover{background:#FDE68A}
@@ -178,7 +179,7 @@ body.v-computer #reader>#qs{grid-column:2;grid-row:2 / span 3}
   </section>
 </main>
 </div>
-<span class="tip" id="tip"></span><span class="madeby">Made by Naif G. · v7</span>
+<span class="tip" id="tip"></span><span class="madeby">Made by Naif G. · v8</span>
 <script>
 (function(){
 "use strict";
@@ -228,11 +229,16 @@ function open(ti){cur=ti;var t=SET.texts[ti];$("reader").classList.remove("hidde
   bx._paint=function(){var s=st[id];var bs=opts.children;for(var k=0;k<bs.length;k++){bs[k].classList.remove("correct-mark","wrong-mark");bs[k].disabled=false;}
    hint.classList.add("hidden");fb.classList.add("hidden");if(!s)return;
    s.t.forEach(function(a){if(a!==q.a){bs[a].classList.add("wrong-mark");bs[a].disabled=true;}});
-   if(!s.done){hint.classList.remove("hidden");hint.innerHTML="";hint.appendChild(el("div",null,"💡 Hint: "+q.hint));hint.appendChild(el("div","ar",q.ha));return;}
+   if(!s.done){hint.classList.remove("hidden");hint.innerHTML="";hint.appendChild(el("div","bad","✗ Not quite. Look at the yellow sentence in the text, then try again. · ليست صحيحة. اقرأ الجملة الصفراء في النص ثم حاول مرة أخرى."));hint.appendChild(el("div",null,"💡 Hint: "+q.hint));hint.appendChild(el("div","ar",q.ha));
+    var lk=el("button","showme","▶ Show me where · أرني المكان");lk.type="button";lk.addEventListener("click",function(){proof(qi,lk,1);});hint.appendChild(lk);return;}
    for(var j=0;j<bs.length;j++)bs[j].disabled=true;bs[q.a].classList.add("correct-mark");
    var first=s.t[0]===q.a;fb.className="fb "+(first?"ok":s.t.length===2&&s.t[1]===q.a?"ok":"no");fb.innerHTML="";
    fb.appendChild(el("div",null,(first?"✓ Correct! ":s.t[1]===q.a?"✓ Correct on the second try. ":"✗ The answer is "+L[q.a]+". ")+q.why));
    fb.appendChild(el("div","ar",q.ar));
+   if(!first&&s.t[1]!==q.a){var hw=el("div","how");hw.appendChild(el("b",null,"How to find the answer · كيف تجد الإجابة"));
+    var ol=el("ol");ol.appendChild(el("li",null,"Find the key words from the question (blue): "+q.key.join(", ")+" · ابحث عن الكلمات المفتاحية (الأزرق)"));
+    ol.appendChild(el("li",null,"Read the sentence with those words (yellow): “"+q.ev+"” · اقرأ الجملة الصفراء"));
+    ol.appendChild(el("li",null,"Match it to the option with the same meaning: "+L[q.a]+" · طابقها مع الخيار الذي له نفس المعنى"));hw.appendChild(ol);fb.appendChild(hw);}
    fb.appendChild(el("div","msg","The yellow sentence in the text shows where the answer is. · الجملة الصفراء في النص هي مكان الإجابة."));
    var sm=el("button","showme","▶ Show me in the text · أرني في النص");sm.type="button";sm.addEventListener("click",function(){proof(qi,sm);});fb.appendChild(sm);};
   bx._q=q;bx._id=id;
@@ -245,19 +251,19 @@ function seq(phrase){var ws=phrase.split(/\s+/).map(norm).filter(Boolean),out=[]
 function paintText(){toks.forEach(function(b){b.classList.remove("kw","ev");});
  SET.texts[cur].qs.forEach(function(q,qi){var s=st[cur+"|"+qi];if(!s)return;
   q.key.forEach(function(k){seq(k).forEach(function(b){b.classList.add("kw");});});
-  if(s.done)seq(q.ev).forEach(function(b){b.classList.add("ev");});});}
+  if(s.t.length)seq(q.ev).forEach(function(b){b.classList.add("ev");});});}
 function paintAll(){document.querySelectorAll("#qs .q").forEach(function(b){b._paint();});paintText();score();}
 function choose(ti,qi,oi,btn){if(!name()){$("sname").focus({preventScroll:true});$("nmsg").className="msg err";return;}
  var id=ti+"|"+qi,q=SET.texts[ti].qs[qi],s=st[id]||{t:[],done:false};if(s.done||s.t.indexOf(oi)>=0)return;
  s.t.push(oi);if(oi===q.a||s.t.length>=2)s.done=true;st[id]=s;store(SK+"-a",JSON.stringify(st));
- steady(btn,paintAll);paintCards();save();if(s.done)setTimeout(function(){proof(qi,btn);},350);}
-var ptm=[];function proof(qi,back){ptm.forEach(clearTimeout);ptm=[];var q=SET.texts[cur].qs[qi],ev=seq(q.ev),box=$("tbox");
+ steady(btn,paintAll);paintCards();save();setTimeout(function(){proof(qi,btn,!s.done);},350);}
+var ptm=[];function proof(qi,back,look){ptm.forEach(clearTimeout);ptm=[];var q=SET.texts[cur].qs[qi],ev=seq(q.ev),box=$("tbox");
  document.querySelectorAll(".ptag").forEach(function(x){x.remove();});toks.forEach(function(b){b.classList.remove("proof","pulse");b.style.removeProperty("--d");});
  if(!ev.length)return;var r=ev[0].getBoundingClientRect(),vh=innerHeight,off=r.top<70||r.bottom>vh-20;
  function run(){void box.offsetWidth;var step=Math.min(.12,1.6/ev.length);
   ev.forEach(function(b,i){b.style.setProperty("--d",(i*step).toFixed(2)+"s");b.classList.add("proof");});
   q.key.forEach(function(k){seq(k).forEach(function(b){b.classList.add("pulse");});});
-  var a=ev[0].getBoundingClientRect(),B=box.getBoundingClientRect(),t=el("div","ptag","✓ Proof");t.appendChild(el("span",null,"الدليل هنا"));box.appendChild(t);
+  var a=ev[0].getBoundingClientRect(),B=box.getBoundingClientRect(),t=el("div","ptag"+(look?" look":""),look?"👀 Look here":"✓ Proof");t.appendChild(el("span",null,look?"انظر هنا":"الدليل هنا"));box.appendChild(t);
   t.style.left=Math.max(4,Math.min(a.left-B.left,B.width-150))+"px";t.style.top=(a.top-B.top+box.scrollTop-34)+"px";
   ptm.push(setTimeout(function(){t.classList.add("out");},3600),setTimeout(function(){t.remove();toks.forEach(function(b){b.classList.remove("proof","pulse");});},4100));
   if(off&&back)ptm.push(setTimeout(function(){back.scrollIntoView({behavior:"smooth",block:"center"});},3800));}
