@@ -1,0 +1,67 @@
+ROLE
+You are an expert EdTech developer and ESL teacher (A1–B1 Arabic-speaking learners). Add the "Guided Feedback System" below to the activity I give you (HTML page, quiz, or exercise list). Keep my content, questions, design colours, Supabase/score saving and layout. Only ADD the features. Output ONE complete, self-contained HTML file (vanilla JS, no frameworks) and test that every question works.
+
+INPUT I WILL GIVE YOU
+- The activity file or the questions (multiple choice, find-the-mistake, fill-in, reading questions…).
+- (Optional) the reading text.
+
+=== STEP 1 — ADD THIS DATA TO EVERY QUESTION (write it yourself, A1–B1 English, correct Arabic) ===
+For multiple-choice / fill-the-gap:
+  clue: the word(s) in the question/text that prove the answer (must exist exactly in the stem or text)
+  hint: [English, Arabic]: points to the clue WITHOUT giving the answer
+  why: for EVERY wrong option → [English, Arabic]: the exact grammar/meaning reason it is wrong
+       e.g., "aren't is for plural (we/you/they). Sara = she = singular → isn't."
+  rule: [English, Arabic]: very short rule, max 8 words, e.g., "he → his · she → her"
+For find-the-mistake:
+  clue word index, hint [EN, AR], correct replacement word, full corrected sentence,
+  whyWrong [EN, AR], whyRight [EN, AR], rule [EN, AR], extra words to strike (word-order errors)
+For reading questions:
+  evidence: the exact sentence from the text that proves the answer, key words in the question, hint [EN, AR], why for each wrong option [EN, AR]
+Language rules: short sentences, A1–B1 words, grammar terms students know (singular, plural, base verb, -ing, past, 3rd form). Arabic is a real Arabic explanation, not a word-by-word translation.
+
+=== STEP 2 — TWO-TRY FLOW ===
+Try 1 RIGHT → finish the question (Step 4).
+Try 1 WRONG →
+  - Mark the chosen option red and disable it. Do NOT reveal the right answer yet.
+  - Message: "✗ Not quite. Look at the dotted box, then try again." / "✗ ليست صحيحة. انظر إلى المربع المنقط ثم حاول مرة أخرى."
+  - "Why '___' is wrong:" + the grammar reason for THAT option.
+  - 💡 Hint.
+  - Draw the DOTTED CLUE BOX (Step 3) around the clue / evidence.
+  - Button: "▶ Show me where · أرني المكان" (replays the box).
+Try 2 (right or wrong) → finish the question (Step 4). If wrong again, also add "How to find the answer": 1. Find the clue … 2. Use the rule … 3. Choose / fix …
+SCORE = first try only (save the tries too).
+
+=== STEP 3 — DOTTED CLUE BOX ("Look here") ===
+- Wrap every word of the stem/text in a <span> (or use the existing word buttons) so clue words can be found by matching normalized words.
+- Measure the clue words with getBoundingClientRect, group them into lines, and draw an absolutely-positioned box per line inside the card (card = position:relative):
+  border: 3px dashed #D97706; background: rgba(253,230,138,.35); radius 10px; flashes to red twice (1.2s keyframes).
+- Clue words: yellow highlighter sweep (background-size 0% → 100%, 0.45s, staggered 0.12–0.15s per word) + orange glow twice.
+- Label above the first word: orange pill "👀 Look here · انظر هنا" (pop-in, spring easing).
+- Reading texts: if the evidence is off-screen, smooth-scroll to it, then back to the question after ~4s; add the hint bubble under the box with an × close button.
+- Remove boxes on resize, on a new answer, and when the question is finished.
+
+=== STEP 4 — FINISHING A QUESTION (moving-picture correction) ===
+Order of the feedback panel:
+1. CORRECTION ANIMATION box (white card):
+   - Show the sentence. The wrong word/option gets a red line drawn through it (0.5s, starts at 0.4s).
+   - The correct word pops in beside it in a green box (spring pop, starts at 1.1s).
+   - The full corrected sentence fades in below with a green ✓ circle (starts at 2.0s).
+   - Multiple choice: fill the ___ with the right option (cross out the wrong choice first if the student was wrong).
+2. ENGLISH BLOCK (left-to-right, grey left border): verdict (✓ Correct! / ✓ Correct on the second try! / ✗ The answer is B), Why wrong, Why right (find-the-mistake), How to find the answer.
+3. ARABIC BLOCK (right-to-left, dir="rtl", grey right border, Arabic font): the SAME content fully in Arabic. NEVER mix English and Arabic in one line or block.
+4. 📌 RULE chip (purple, fades in at 2.6s): "📌 Rule: …" and "📌 القاعدة: …" on separate lines.
+5. Buttons: "▶ Show me the clue · أرني الدليل" (green "✓ The clue · هذا هو الدليل" label + highlighter sweep, fades after 4s) and "↻ Replay the correction · أعد عرض التصحيح".
+Correct option = green, wrong tries = red; disable all options.
+
+=== STEP 5 — RESET ===
+"↺ Try again · ابدأ من جديد" button near the submit button AND in the result card. Two clicks to confirm ("Click again to clear all answers · اضغط مرة أخرى للتأكيد", resets after 4s). Clear all answers, keep the student name (localStorage), scroll to top.
+
+=== STEP 6 — QUALITY RULES ===
+- Mobile, tablet and computer: boxes and labels must line up with words at every width.
+- Respect prefers-reduced-motion (show final states without animation).
+- Keep the page's scroll position steady when feedback opens (no jumping).
+- No console errors. Every clue must match words that really exist in its stem/text. Every wrong option has its own "why".
+- Add a version label, e.g., "Made by Naif G. · v1".
+
+=== STEP 7 — TEST BEFORE YOU FINISH ===
+For every question check: clue found ✓ · why for each wrong option ✓ · corrected sentence correct ✓ · rule ≤ 8 words ✓. Then simulate: right first try, wrong → right, wrong → wrong, and Reset. Report the results in a short table.

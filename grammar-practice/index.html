@@ -118,12 +118,13 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
     <div id="listB" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
   <section class="card">
-    <div class="row"><button class="btn" id="check" type="button">Send my score · أرسل نتيجتي</button><p class="msg" id="smsg" style="flex:1 1 220px">Click an answer: you see right or wrong at once. · اضغط على الإجابة لترى النتيجة فوراً.</p></div>
+    <div class="row"><button class="btn" id="check" type="button">Send my score · أرسل نتيجتي</button><button class="btn ghost" id="reset" type="button">↺ Try again · ابدأ من جديد</button><p class="msg" id="smsg" style="flex:1 1 220px">Click an answer: you see right or wrong at once. · اضغط على الإجابة لترى النتيجة فوراً.</p></div>
   </section>
   <section class="card hero hidden" id="result">
     <span class="pill">Your result</span>
     <p class="score" id="scoreTxt"></p>
     <p class="msg" id="saveTxt"></p>
+    <button class="btn ghost reset2" type="button">↺ Try again · ابدأ من جديد</button>
     <p>Read the red feedback under any question you missed.</p>
     <p class="ar">راجع الملاحظات الحمراء تحت الأسئلة التي أخطأت فيها.</p>
   </section>
@@ -143,7 +144,7 @@ h1,.stem{text-wrap:balance}.score{font-variant-numeric:tabular-nums}
   </section>
 </main>
 </div>
-<span class="madeby">Made by Naif G. · v4</span>
+<span class="madeby">Made by Naif G. · v5</span>
 <script>
 (function(){
 "use strict";
@@ -408,6 +409,12 @@ if(isTeacher){
  setInterval(function(){if(pinVal&&!document.getElementById("dash").classList.contains("hidden"))keepStill(loadDash);},20000);
 }else{
  var nm=store("gw-name");if(nm)document.getElementById("sname").value=nm;
+/* reset: two clicks, clears all answers (name stays) */
+var rArm=false,rTm=null;
+document.querySelectorAll("#reset,.reset2").forEach(function(b){var lbl=b.textContent;b.addEventListener("click",function(){
+ if(!rArm){rArm=true;b.textContent="Click again to clear all answers · اضغط مرة أخرى للتأكيد";clearTimeout(rTm);rTm=setTimeout(function(){rArm=false;b.textContent=lbl;},4000);return;}
+ var nm=document.getElementById("sname").value.trim();if(nm)store("gw-name",nm);window.scrollTo(0,0);location.reload();});});
+
  document.getElementById("check").addEventListener("click",check);
 }
 })();
