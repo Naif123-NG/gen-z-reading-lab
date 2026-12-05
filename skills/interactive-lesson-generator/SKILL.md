@@ -222,6 +222,11 @@ Correct option = green, wrong tries = red; disable all options.
 - No console errors. Every clue must match words that really exist in its stem/text. Every wrong option has its own "why".
 - Add a version label, e.g., "Made by Naif G. · v1".
 QA for N2: every clue exists in its stem/text; every wrong option has its own "why"; every corrected sentence is correct; simulate right first try, wrong → right, wrong → wrong, and Reset on phone and computer widths.
+N3. ZOOM EFFECTS - DEFAULT IN EVERY ACTIVITY, PRACTICE PAGE AND LESSON
+- Zoom Blur transition between questions, steps or sections: the new card starts at scale(1.25) + blur(6px) and settles to normal in about 1.05 s with cubic-bezier(.16,1,.3,1); the old one shrinks to scale(.8), blurs and fades. Only the active card takes clicks.
+- Click-to-Zoom: tapping a rule chip, example sentence, clue box or explanation opens a full-screen card that springs from scale(.35) to 1 (cubic-bezier(.2,1.3,.4,1), about 0.55 s) on a dark blurred overlay; the hint "Click anywhere to zoom back · اضغط للعودة"; any click or Esc closes it. When closed the overlay is visibility:hidden with pointer-events:none on every child, so it never blocks answer buttons.
+- prefers-reduced-motion: plain fade, no scale or blur.
+- Reference code and live sample: https://claude.ai/artifact/Emi5JN5Q6F3iQ8bkYQRRJw (same CSS as the presentation skill, section 4Z).
 O. SCORING MODEL
 Default: 1 point per objective item unless the source explicitly uses another weighting.
 Final Score is based only on objectively scored items.
