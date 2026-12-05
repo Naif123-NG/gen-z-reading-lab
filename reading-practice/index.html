@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://rhcjdcwvndbhrbwatgoy.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reading Practice</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700&display=swap">
@@ -134,7 +134,7 @@ body.v-computer #reader>.tools{grid-column:1}
 body.v-computer #reader>#tbox{grid-column:1;grid-row:3 / span 2;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto}
 body.v-computer #reader>#qs{grid-column:2;grid-row:2 / span 3}
 </style>
-</head>
+<style id="ux-fx">/* UI effects: tabular numbers, touch targets, line length, widows */table,td,th,[class*=score],[class*=count],[id*=score],[class*=pct]{font-variant-numeric:tabular-nums}h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}@media (pointer:coarse){button,select,.btn,.opt{min-height:44px}}button,.btn{touch-action:manipulation}</style></head>
 <body>
 <div class="wrap">
 <header class="card hero">
